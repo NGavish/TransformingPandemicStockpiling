@@ -1,9 +1,11 @@
 function main
 close all;clc;clear all;
 
-gammaI=1/2;gammaH=1/4;pHospitalization=0.12;betaParm=2*gammaI;duration=90;clinicalAttackRate=0.25;N=320e6;
-computeNPI(pHospitalization,duration,clinicalAttackRate,gammaI,gammaH,N,0.72)
-set(gcf,'position',[1 1 917 424]);
+gammaI=1/2;gammaH=1/4;
+betaParm=2*gammaI;duration=90;clinicalAttackRate=0.25;N=320e6;
+%pHospitalization=0.12;computeNPI(pHospitalization,duration,clinicalAttackRate,gammaI,gammaH,N,0.72)
+pHospitalization=0.06;computeNPI(pHospitalization,duration,clinicalAttackRate,gammaI,gammaH,N,0.76);
+set(gcf,'position',[1 1 917 424]);%ylim([0 1e6])
 printGraph('./graphs/NPI_impact')
 end
 
@@ -95,7 +97,7 @@ hold on;
 H=y(:,3);t=t/7;
 p3dR0 = fill([t(:,1);flipud(t(:,1))], N*[H*0.7; flipud(H)*0.4],'b','FaceAlpha',0.4);
 
-axis([0 12 0 1.5e6])
+axis([0 12 0 8e5])
 
 ytickformat('%.0f'); % Reset first
 yticks_vals = get(gca, 'YTick');

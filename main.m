@@ -8,4 +8,4 @@ Figure4_NPI_impact
 Figure_UK
 Figure_Japan
 sensitivityGammaI
-Figure1B_VerySevere_SHEIR
+Figure1B_VerySevere_SIHR
